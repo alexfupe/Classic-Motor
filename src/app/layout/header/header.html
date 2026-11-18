@@ -1,0 +1,59 @@
+<header class="header">
+  <div class="header__inner">
+    <div class="header__brand-group">
+      <a class="header__brand" routerLink="/">Classic Motor</a>
+      <span class="header__tagline">I Rally &amp; Concentración Histórica</span>
+    </div>
+
+    <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__list">
+        <li class="header__item">
+          <a
+            class="header__link"
+            routerLink="/"
+            routerLinkActive="header__link--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            >Inicio</a
+          >
+        </li>
+        <li class="header__item">
+          <a
+            class="header__link"
+            routerLink="/catalogo"
+            routerLinkActive="header__link--active"
+            ariaCurrentWhenActive="page"
+            >Catálogo</a
+          >
+        </li>
+        <li class="header__item">
+          <a
+            class="header__link"
+            routerLink="/itinerario"
+            routerLinkActive="header__link--active"
+            ariaCurrentWhenActive="page"
+            >Itinerario</a
+          >
+        </li>
+        <li class="header__item">
+          <a
+            class="header__link"
+            routerLink="/registro"
+            routerLinkActive="header__link--active"
+            ariaCurrentWhenActive="page"
+            >Registro</a
+          >
+        </li>
+        <li class="header__item">
+          <a
+            class="header__link"
+            routerLink="/guia-estilo"
+            routerLinkActive="header__link--active"
+            ariaCurrentWhenActive="page"
+            >Guía de estilo</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
