@@ -1,0 +1,26 @@
+<article class="vehicle-card">
+  <img
+    class="vehicle-card__image"
+    [src]="vehicle().image"
+    [alt]="vehicle().brand + ' ' + vehicle().name + ' de ' + vehicle().year"
+    loading="lazy"
+  />
+
+  <div class="vehicle-card__body">
+    <p class="vehicle-card__meta">{{ vehicle().category }} · {{ vehicle().year }}</p>
+    <h2 class="vehicle-card__name">{{ vehicle().brand }} {{ vehicle().name }}</h2>
+
+    <dl class="vehicle-card__specs">
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__term">Potencia</dt>
+        <dd class="vehicle-card__value">{{ vehicle().power }} CV</dd>
+      </div>
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__term">Motor</dt>
+        <dd class="vehicle-card__value">{{ vehicle().engine }}</dd>
+      </div>
+    </dl>
+
+    <p class="vehicle-card__history">{{ vehicle().history }}</p>
+  </div>
+</article>

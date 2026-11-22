@@ -1,1 +1,66 @@
-<h1>Catálogo</h1>
+<section class="catalog">
+  <header class="catalog__header">
+    <h1 class="catalog__title">Catálogo de vehículos</h1>
+    <p class="catalog__subtitle">
+      Los clásicos inscritos en el I Rally &amp; Concentración Histórica
+    </p>
+  </header>
+
+  <form class="catalog__filters" (submit)="$event.preventDefault()">
+    <div class="catalog__field">
+      <label class="catalog__label" for="search">Buscar</label>
+      <input
+        class="catalog__control"
+        id="search"
+        type="search"
+        placeholder="Marca o modelo"
+        autocomplete="off"
+        [value]="search()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <div class="catalog__field">
+      <label class="catalog__label" for="category">Categoría</label>
+      <select
+        class="catalog__control"
+        id="category"
+        [value]="category()"
+        (change)="onCategory($event)"
+      >
+        @for (item of categories(); track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="catalog__field">
+      <label class="catalog__label" for="decade">Década</label>
+      <select class="catalog__control" id="decade" [value]="decade()" (change)="onDecade($event)">
+        @for (item of decades(); track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="catalog__reset" type="button" (click)="clearFilters()">Limpiar filtros</button>
+  </form>
+
+  <p class="catalog__count" role="status">
+    {{ filtered().length }} de {{ vehicles().length }} vehículos
+  </p>
+
+  @if (loading()) {
+    <p class="catalog__status">Cargando catálogo…</p>
+  } @else if (filtered().length === 0) {
+    <p class="catalog__status">Ningún vehículo coincide con la búsqueda.</p>
+  } @else {
+    <ul class="catalog__list">
+      @for (vehicle of filtered(); track vehicle.id) {
+        <li class="catalog__item">
+          <app-vehicle-card [vehicle]="vehicle" />
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,1 +1,63 @@
-<h1>Inicio</h1>
+<section class="hero">
+  <div class="hero__inner">
+    <p class="hero__eyebrow">Classic Motor Club presenta</p>
+    <h1 class="hero__title">I Rally &amp; Concentración Histórica</h1>
+    <p class="hero__text">
+      Tres jornadas de regularidad, patrimonio y motor clásico en el Circuito del Jarama.
+    </p>
+
+    <dl class="hero__data">
+      <div class="hero__datum">
+        <dt class="hero__term">Fechas</dt>
+        <dd class="hero__value">21 – 23 de mayo de 2027</dd>
+      </div>
+      <div class="hero__datum">
+        <dt class="hero__term">Sede</dt>
+        <dd class="hero__value">Circuito del Jarama · San Sebastián de los Reyes</dd>
+      </div>
+      <div class="hero__datum">
+        <dt class="hero__term">Inscripción</dt>
+        <dd class="hero__value">Abierta hasta el 30 de abril</dd>
+      </div>
+    </dl>
+
+    <a class="hero__cta" routerLink="/registro">Inscribir mi vehículo</a>
+  </div>
+</section>
+
+<section class="featured">
+  <header class="featured__header">
+    <h2 class="featured__title">Vehículos destacados</h2>
+    <p class="featured__text">Una selección de las piezas que se verán en el paddock.</p>
+  </header>
+
+  <ul class="featured__list">
+    @for (vehicle of featured(); track vehicle.id) {
+      <li class="featured__item">
+        <app-vehicle-card [vehicle]="vehicle" />
+      </li>
+    }
+  </ul>
+
+  <p class="featured__more">
+    <a class="featured__link" routerLink="/catalogo">Ver el catálogo completo</a>
+  </p>
+</section>
+
+<section class="location">
+  <header class="location__header">
+    <h2 class="location__title">Dónde nos encontramos</h2>
+    <p class="location__text">
+      Punto de encuentro, verificaciones y briefing de la primera etapa.
+    </p>
+  </header>
+
+  <div class="location__map">
+    <iframe
+      class="location__frame"
+      title="Mapa del Circuito del Jarama, punto de encuentro del rally"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=-3.605%2C40.608%2C-3.565%2C40.627&amp;layer=mapnik&amp;marker=40.6175%2C-3.5853"
+      loading="lazy"
+    ></iframe>
+  </div>
+</section>

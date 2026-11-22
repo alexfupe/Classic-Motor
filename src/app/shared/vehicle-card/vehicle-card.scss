@@ -1,0 +1,78 @@
+@use '../../../styles/variables' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: $color-surface-raised;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  transition: border-color $transition, transform $transition;
+
+  &:hover {
+    border-color: $color-accent;
+    transform: translateY(-2px);
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background-color: $color-surface;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-3;
+  }
+
+  &__meta {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__name {
+    font-size: 1.15rem;
+    color: $color-text;
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-2;
+    margin: 0;
+  }
+
+  &__term {
+    color: $color-text-muted;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    margin: 0;
+    color: $color-text;
+    font-family: $font-mono;
+    font-size: 0.85rem;
+  }
+
+  &__history {
+    margin-top: auto;
+    color: $color-text-muted;
+    font-size: 0.85rem;
+  }
+}
