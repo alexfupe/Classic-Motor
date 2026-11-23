@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "date": "2027-05-21",
+    "label": "Viernes 21 de mayo",
+    "title": "Acreditaciones y briefing",
+    "stages": [
+      {
+        "time": "16:00",
+        "title": "Apertura del paddock",
+        "description": "Recepción de participantes, entrega de acreditaciones y documentación del rally.",
+        "place": "Acceso principal · Circuito del Jarama"
+      },
+      {
+        "time": "18:00",
+        "title": "Verificaciones técnicas",
+        "description": "Control de frenos, neumáticos, luces y extintor de todos los vehículos inscritos.",
+        "place": "Torre de control"
+      },
+      {
+        "time": "20:00",
+        "title": "Briefing obligatorio",
+        "description": "Explicación del reglamento de regularidad, medias impuestas y entrega de roadbooks.",
+        "place": "Sala de briefing"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "date": "2027-05-22",
+    "label": "Sábado 22 de mayo",
+    "title": "Primera etapa de regularidad",
+    "stages": [
+      {
+        "time": "08:30",
+        "title": "Salida de la etapa",
+        "description": "Tramo de enlace desde el circuito hacia la sierra de Guadarrama.",
+        "place": "Paddock · Circuito del Jarama"
+      },
+      {
+        "time": "10:15",
+        "title": "CP-1 Puerto de la Morcuera",
+        "description": "Primer control de paso con media impuesta. Tramo de montaña con curvas cerradas.",
+        "place": "Puerto de la Morcuera"
+      },
+      {
+        "time": "12:30",
+        "title": "Reagrupamiento en Rascafría",
+        "description": "Descanso controlado y ajuste de medias antes de la segunda sección.",
+        "place": "Rascafría"
+      },
+      {
+        "time": "16:00",
+        "title": "Etapa de regularidad",
+        "description": "Recorrido por carreteras secundarias de la sierra con tres controles secretos.",
+        "place": "Sierra de Guadarrama"
+      },
+      {
+        "time": "19:30",
+        "title": "Regreso al paddock",
+        "description": "Verificación de sellos, revisión de tiempos y apertura del parque cerrado.",
+        "place": "Circuito del Jarama"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "date": "2027-05-23",
+    "label": "Domingo 23 de mayo",
+    "title": "Etapa final y clausura",
+    "stages": [
+      {
+        "time": "09:00",
+        "title": "Etapa final",
+        "description": "Últimos tramos de regularidad y prueba de habilidad en pista.",
+        "place": "Circuito del Jarama"
+      },
+      {
+        "time": "12:30",
+        "title": "Exhibición estática",
+        "description": "Los vehículos permanecen expuestos en el paddock para el público asistente.",
+        "place": "Paddock"
+      },
+      {
+        "time": "14:00",
+        "title": "Entrega de trofeos",
+        "description": "Clasificación por categorías, reconocimiento a la mejor restauración y clausura del rally.",
+        "place": "Podio"
+      }
+    ]
+  }
+]

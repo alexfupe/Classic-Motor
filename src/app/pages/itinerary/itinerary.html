@@ -1,1 +1,77 @@
-<h1>Itinerario</h1>
+<section class="intro">
+  <div class="intro__inner">
+    <p class="intro__eyebrow">Programa oficial</p>
+    <h1 class="intro__title">Itinerario</h1>
+    <p class="intro__text">
+      Tres jornadas de regularidad entre el Circuito del Jarama y la sierra de Guadarrama,
+      del viernes 21 al domingo 23 de mayo de 2027.
+    </p>
+
+    @if (!loading()) {
+      <p class="intro__summary">
+        {{ days().length }} días · {{ totalStages() }} citas en el programa
+      </p>
+    }
+  </div>
+</section>
+
+@if (loading()) {
+  <p class="status" role="status">Cargando el itinerario…</p>
+} @else {
+  <nav class="day-nav" aria-label="Días del itinerario">
+    <ul class="day-nav__list">
+      @for (day of days(); track day.id) {
+        <li class="day-nav__item">
+          <a class="day-nav__link" [href]="'#dia-' + day.id">{{ day.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  @for (day of days(); track day.id) {
+    <section class="day" [id]="'dia-' + day.id" [attr.aria-labelledby]="'dia-' + day.id + '-titulo'">
+      <header class="day__header">
+        <p class="day__date">
+          <time [attr.datetime]="day.date">{{ day.label }}</time>
+        </p>
+        <h2 class="day__title" [id]="'dia-' + day.id + '-titulo'">{{ day.title }}</h2>
+      </header>
+
+      <ol class="day__stages" role="list">
+        @for (stage of day.stages; track stage.time) {
+          <li class="stage">
+            <p class="stage__time">
+              <time [attr.datetime]="stage.time">{{ stage.time }}</time>
+            </p>
+            <div class="stage__body">
+              <h3 class="stage__title">{{ stage.title }}</h3>
+              <p class="stage__place">{{ stage.place }}</p>
+              <p class="stage__description">{{ stage.description }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+
+  <section class="route" aria-labelledby="route-title">
+    <header class="route__header">
+      <h2 class="route__title" id="route-title">Mapa de etapas</h2>
+      <p class="route__text">
+        Salida y llegada en el Circuito del Jarama, con paso por la Morcuera y Rascafría.
+      </p>
+    </header>
+
+    <figure class="route__figure">
+      <iframe
+        class="route__frame"
+        title="Mapa de las etapas del rally entre el Circuito del Jarama y la sierra de Guadarrama"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-4.020%2C40.580%2C-3.500%2C40.950&amp;layer=mapnik&amp;marker=40.6175%2C-3.5853"
+        loading="lazy"
+      ></iframe>
+      <figcaption class="route__caption">
+        Recorrido orientativo: Jarama · Puerto de la Morcuera · Rascafría · Jarama.
+      </figcaption>
+    </figure>
+  </section>
+}
