@@ -45,6 +45,78 @@
   }
 }
 
+// --- Cabecera de página ---
+.page-intro {
+  border-bottom: 1px solid $color-border;
+
+  &__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: $space-5 $space-4;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin-top: $space-2;
+    color: $color-text;
+    font-size: 2.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  &__text {
+    max-width: 46ch;
+    margin: $space-3 auto 0;
+    color: $color-text-muted;
+    font-size: 1.05rem;
+  }
+
+  &--start &__inner {
+    text-align: left;
+  }
+
+  &--start &__text {
+    max-width: 52ch;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .page-intro__inner {
+    padding: $space-6 $space-4;
+  }
+
+  .page-intro__title {
+    font-size: 2.9rem;
+  }
+}
+
+// --- Etiquetas ---
+.badge {
+  display: inline-block;
+  padding: 0.15rem $space-2;
+  border: 1px solid $color-accent;
+  border-radius: 999px;
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &--muted {
+    border-color: $color-border;
+    color: $color-text-muted;
+  }
+}
+
 // --- Campos de formulario ---
 .field {
   display: flex;

@@ -3,7 +3,8 @@
     class="vehicle-card__image"
     [src]="vehicle().image"
     [alt]="vehicle().brand + ' ' + vehicle().name + ' de ' + vehicle().year"
-    loading="lazy"
+    [attr.loading]="priority() ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="priority() ? 'high' : null"
   />
 
   <div class="vehicle-card__body">

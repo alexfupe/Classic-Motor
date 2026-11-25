@@ -1,49 +1,19 @@
 @use '../../../styles/variables' as *;
 
-.intro {
-  border-bottom: 1px solid $color-border;
+.page-intro {
   background-image: linear-gradient(rgba(20, 22, 20, 0.88), rgba(20, 22, 20, 0.96)),
     url('/images/vehicles/jaguar-e-type.jpg');
   background-position: center;
   background-size: cover;
+}
 
-  &__inner {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: $space-5 $space-4;
-    text-align: center;
-  }
-
-  &__eyebrow {
-    color: $color-accent;
-    font-family: $font-mono;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-
-  &__title {
-    margin-top: $space-2;
-    color: $color-text;
-    font-size: 2.1rem;
-    letter-spacing: 0.02em;
-  }
-
-  &__text {
-    max-width: 46ch;
-    margin: $space-3 auto 0;
-    color: $color-text-muted;
-    font-size: 1.05rem;
-  }
-
-  &__summary {
-    margin-top: $space-3;
-    color: $color-accent;
-    font-family: $font-mono;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+.page-intro__summary {
+  margin-top: $space-3;
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .status {
@@ -237,14 +207,6 @@
 }
 
 @media (min-width: $bp-tablet) {
-  .intro__title {
-    font-size: 2.9rem;
-  }
-
-  .intro__inner {
-    padding: $space-6 $space-4;
-  }
-
   .day-nav__list {
     gap: $space-3;
   }

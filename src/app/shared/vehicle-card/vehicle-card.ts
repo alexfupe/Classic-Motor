@@ -9,4 +9,5 @@ import { Vehicle } from '../../core/models/vehicle';
 })
 export class VehicleCard {
   readonly vehicle = input.required<Vehicle>();
+  readonly priority = input(false);
 }

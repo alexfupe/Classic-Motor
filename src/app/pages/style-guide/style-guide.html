@@ -1,8 +1,8 @@
-<section class="intro">
-  <div class="intro__inner">
-    <p class="intro__eyebrow">Sistema de diseño</p>
-    <h1 class="intro__title">Guía de estilo</h1>
-    <p class="intro__text">
+<section class="page-intro page-intro--start">
+  <div class="page-intro__inner">
+    <p class="page-intro__eyebrow">Sistema de diseño</p>
+    <h1 class="page-intro__title">Guía de estilo</h1>
+    <p class="page-intro__text">
       Los tokens, la tipografía y los componentes que sostienen las cinco páginas del proyecto.
     </p>
   </div>
@@ -173,7 +173,7 @@
     <div class="specimen">
       <h3 class="specimen__title">Tarjeta de vehículo</h3>
       <div class="specimen__card">
-        <app-vehicle-card [vehicle]="sampleVehicle" />
+        <app-vehicle-card [vehicle]="sampleVehicle" [priority]="true" />
       </div>
       <p class="specimen__note">
         Componente compartido <code>app-vehicle-card</code>: recibe un <code>Vehicle</code> por

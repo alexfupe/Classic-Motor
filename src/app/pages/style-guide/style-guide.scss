@@ -1,41 +1,12 @@
 @use '../../../styles/variables' as *;
 
-.intro {
-  border-bottom: 1px solid $color-border;
+.page-intro {
   background-image: radial-gradient(
       circle at 85% 20%,
       rgba(201, 162, 39, 0.18),
       transparent 45%
     ),
     linear-gradient(135deg, rgba(11, 61, 46, 0.95), rgba(20, 22, 20, 1));
-
-  &__inner {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: $space-5 $space-4;
-  }
-
-  &__eyebrow {
-    color: $color-accent;
-    font-family: $font-mono;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-
-  &__title {
-    margin-top: $space-2;
-    color: $color-text;
-    font-size: 2.1rem;
-    letter-spacing: 0.02em;
-  }
-
-  &__text {
-    max-width: 52ch;
-    margin-top: $space-2;
-    color: $color-text-muted;
-    font-size: 1.05rem;
-  }
 }
 
 .guide {
@@ -178,23 +149,6 @@
   color: $color-text-muted;
   font-family: $font-mono;
   font-size: 0.78rem;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.15rem $space-2;
-  border: 1px solid $color-accent;
-  border-radius: 999px;
-  color: $color-accent;
-  font-family: $font-mono;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-
-  &--muted {
-    border-color: $color-border;
-    color: $color-text-muted;
-  }
 }
 
 .type {
@@ -386,14 +340,6 @@
 }
 
 @media (min-width: $bp-tablet) {
-  .intro__inner {
-    padding: $space-6 $space-4;
-  }
-
-  .intro__title {
-    font-size: 2.9rem;
-  }
-
   .contrasts {
     grid-template-columns: repeat(2, 1fr);
   }

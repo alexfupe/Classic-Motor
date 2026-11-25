@@ -58,7 +58,7 @@
     <ul class="catalog__list">
       @for (vehicle of filtered(); track vehicle.id) {
         <li class="catalog__item">
-          <app-vehicle-card [vehicle]="vehicle" />
+          <app-vehicle-card [vehicle]="vehicle" [priority]="$first" />
         </li>
       }
     </ul>
