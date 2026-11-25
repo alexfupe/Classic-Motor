@@ -5,7 +5,10 @@ jornadas, formulario de inscripción y guía de estilo del sistema de diseño.
 
 Proyecto académico de la asignatura **Desarrollo de Interfaces Web** (DAW).
 
-**Demo:** _pendiente de desplegar — sustituir por la URL de Vercel o Netlify._
+| | |
+| --- | --- |
+| **Repositorio** | _pendiente de publicar en GitHub_ |
+| **Producción** | _pendiente de desplegar en Vercel o Netlify_ |
 
 ---
 
@@ -94,14 +97,18 @@ src/
 
 - HTML semántico: `header`, `nav`, `main`, `footer`, listas ordenadas para el cronograma,
   `figure`/`figcaption` para el mapa y `time datetime` para fechas y horas.
+- Enlace «Saltar al contenido» como primer elemento del DOM y foco visible en todos los controles.
 - Navegación con `aria-current="page"` y enlace de marca con texto alternativo.
-- Formulario con `aria-invalid`, `aria-describedby` hacia el error y foco automático en el primer
-  campo inválido al enviar.
-- Estados anunciados con `role="status"`, foco visible en todos los controles y contraste mínimo
-  AA (la mayoría de combinaciones superan AAA).
+- Formulario con `aria-invalid`, `aria-describedby` hacia el error, foco automático en el primer
+  campo inválido al enviar y foco en el panel de confirmación al terminar.
+- Estados anunciados con `role="status"` y contraste mínimo AA (la mayoría de combinaciones
+  superan AAA).
 - Imágenes con texto alternativo descriptivo y carga diferida salvo la imagen principal.
+- Al cambiar de ruta la página vuelve arriba; los enlaces `#dia-1`, `#dia-2`… del itinerario
+  respetan el margen de la cabecera fija.
 
-Auditoría Lighthouse local: **100 en Accesibilidad, Buenas prácticas y SEO**.
+Auditoría Lighthouse local: **100 en Accesibilidad, Buenas prácticas y SEO** en las cinco páginas,
+tanto en desarrollo como sobre el build de producción.
 
 ## Sistema de diseño
 
@@ -149,12 +156,28 @@ npx http-server dist/Classic-Motor/browser -p 8080
 
 ## Uso de IA
 
-Este proyecto se ha desarrollado con asistencia de IA (OpenCode con modelos DeepSeek) para la
-explicación de conceptos, la revisión del código, la generación de datos ficticios del evento y la
-redacción de esta documentación. Todas las decisiones de diseño, la estructura del proyecto y la
-validación final son responsabilidad del autor, que ha revisado y comprendido el código entregado.
+**Herramientas.** OpenCode con modelos DeepSeek como asistente de desarrollo, Angular CLI,
+Lighthouse y OpenStreetMap para el mapa.
+
+**Zonas asistidas.** Explicación de conceptos, revisión y depuración de código, generación de los
+datos ficticios del evento, textos de la interfaz y redacción de esta documentación.
+
+**Validaciones realizadas.** Revisión manual de cada archivo; `npx ng build` sin errores ni avisos;
+comprobaciones en navegador de rutas, filtros, cronograma, formulario y consola sin errores;
+Lighthouse con 100 en accesibilidad, buenas prácticas y SEO en Inicio y Guía de estilo; y prueba de
+los estados válido e inválido del formulario. Todas las decisiones de diseño, la estructura del
+proyecto y la validación final son responsabilidad del autor, que ha revisado y comprendido el
+código entregado.
 
 Las fotografías de los vehículos se utilizan con fines exclusivamente académicos.
+
+## Autoría y entrega
+
+> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que
+> no sepa explicar no se considerará de su autoría».
+
+Entrega en Classroom: `DIW-T1-NN.zip` (NN = código del alumno), con la carpeta `.git` intacta y sin
+`node_modules`.
 
 ## Autor
 
