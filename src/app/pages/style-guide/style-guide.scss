@@ -1,0 +1,412 @@
+@use '../../../styles/variables' as *;
+
+.intro {
+  border-bottom: 1px solid $color-border;
+  background-image: radial-gradient(
+      circle at 85% 20%,
+      rgba(201, 162, 39, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(135deg, rgba(11, 61, 46, 0.95), rgba(20, 22, 20, 1));
+
+  &__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: $space-5 $space-4;
+  }
+
+  &__eyebrow {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin-top: $space-2;
+    color: $color-text;
+    font-size: 2.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  &__text {
+    max-width: 52ch;
+    margin-top: $space-2;
+    color: $color-text-muted;
+    font-size: 1.05rem;
+  }
+}
+
+.guide {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: $space-5 $space-4 $space-6;
+
+  &__note {
+    margin-top: $space-5;
+    padding-top: $space-3;
+    border-top: 1px solid $color-border;
+    color: $color-text-muted;
+    font-size: 0.8rem;
+  }
+
+  code {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+  }
+}
+
+.guide-section {
+  padding-top: $space-5;
+  margin-top: $space-5;
+  border-top: 1px solid $color-border;
+
+  &:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  &__header {
+    margin-bottom: $space-4;
+  }
+
+  &__index {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+
+  &__title {
+    margin-top: $space-1;
+    color: $color-accent;
+    font-size: $font-size-h2;
+  }
+
+  &__text {
+    max-width: 62ch;
+    margin-top: $space-1;
+    color: $color-text-muted;
+  }
+
+  &__subtitle {
+    margin-top: $space-4;
+    color: $color-text;
+    font-family: $font-body;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  padding: $space-2;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background-color: $color-surface-raised;
+
+  &__chip {
+    display: block;
+    height: 3rem;
+    border: 1px solid $color-border;
+    border-radius: 2px;
+  }
+
+  &__name {
+    margin-top: $space-2;
+    color: $color-text;
+    font-size: 0.82rem;
+  }
+
+  &__token {
+    display: block;
+    color: $color-text-muted;
+    font-family: $font-mono;
+    font-size: 0.68rem;
+  }
+
+  &__value {
+    margin-top: $space-1;
+    color: $color-text-muted;
+    font-family: $font-mono;
+    font-size: 0.68rem;
+  }
+}
+
+.contrasts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 $space-4;
+  margin: $space-2 0 0;
+}
+
+.contrasts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-2 0;
+  border-bottom: 1px solid $color-border;
+}
+
+.contrasts__pair {
+  color: $color-text;
+  font-size: 0.85rem;
+}
+
+.contrasts__ratio {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin: 0;
+}
+
+.contrasts__value {
+  color: $color-text-muted;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem $space-2;
+  border: 1px solid $color-accent;
+  border-radius: 999px;
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &--muted {
+    border-color: $color-border;
+    color: $color-text-muted;
+  }
+}
+
+.type {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.type__sample {
+  padding: $space-3 0;
+  border-bottom: 1px solid $color-border;
+}
+
+.type__meta {
+  color: $color-text-muted;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.type__text {
+  margin-top: $space-1;
+  color: $color-text;
+
+  &--display {
+    font-family: $font-heading;
+    font-size: clamp(1.8rem, 5vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  &--h1 {
+    font-family: $font-heading;
+    font-size: $font-size-h1;
+    line-height: 1.2;
+  }
+
+  &--h2 {
+    font-family: $font-heading;
+    font-size: $font-size-h2;
+    line-height: 1.2;
+  }
+
+  &--body {
+    font-family: $font-body;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  &--eyebrow {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  &--mono {
+    font-family: $font-mono;
+    font-size: 0.88rem;
+  }
+}
+
+.scale {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale__item {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.scale__token {
+  width: 5.5rem;
+  color: $color-text-muted;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+}
+
+.scale__bar {
+  min-width: 4px;
+  height: 0.5rem;
+  border-radius: 1px;
+  background-color: $color-accent;
+}
+
+.scale__value {
+  color: $color-text-muted;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+}
+
+.system {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-2;
+  margin: $space-4 0 0;
+}
+
+.system__item {
+  padding: $space-2;
+  border-left: 2px solid $color-accent;
+  background-color: $color-surface-raised;
+}
+
+.system__term {
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.system__value {
+  margin-top: $space-1;
+  color: $color-text;
+  font-size: 0.9rem;
+}
+
+.specimen {
+  margin-top: $space-4;
+  padding: $space-3;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background-color: $color-surface-raised;
+
+  &__title {
+    color: $color-text;
+    font-family: $font-body;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+    margin-top: $space-3;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+    max-width: 640px;
+    margin-top: $space-3;
+  }
+
+  &__card {
+    max-width: 360px;
+    margin-top: $space-3;
+  }
+
+  &__note {
+    margin-top: $space-3;
+    color: $color-text-muted;
+    font-size: 0.75rem;
+  }
+}
+
+.link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid $color-accent;
+  color: $color-accent;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color $transition, border-color $transition;
+
+  &:hover {
+    border-color: $color-accent-hover;
+    color: $color-accent-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .intro__inner {
+    padding: $space-6 $space-4;
+  }
+
+  .intro__title {
+    font-size: 2.9rem;
+  }
+
+  .contrasts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .system {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .specimen {
+    padding: $space-4;
+  }
+
+  .specimen__fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,1 +1,189 @@
-<h1>Guía de estilo</h1>
+<section class="intro">
+  <div class="intro__inner">
+    <p class="intro__eyebrow">Sistema de diseño</p>
+    <h1 class="intro__title">Guía de estilo</h1>
+    <p class="intro__text">
+      Los tokens, la tipografía y los componentes que sostienen las cinco páginas del proyecto.
+    </p>
+  </div>
+</section>
+
+<div class="guide">
+  <section class="guide-section" aria-labelledby="colors-title">
+    <header class="guide-section__header">
+      <p class="guide-section__index">01</p>
+      <h2 class="guide-section__title" id="colors-title">Color</h2>
+      <p class="guide-section__text">
+        Paleta oscura con un único acento dorado. Los colores semánticos se reservan para errores.
+      </p>
+    </header>
+
+    <ul class="swatches">
+      @for (swatch of swatches; track swatch.token) {
+        <li class="swatch">
+          <span
+            class="swatch__chip"
+            [style.background-color]="swatch.value"
+            aria-hidden="true"
+          ></span>
+          <p class="swatch__name">{{ swatch.name }}</p>
+          <code class="swatch__token">{{ swatch.token }}</code>
+          <p class="swatch__value">{{ swatch.value }}</p>
+        </li>
+      }
+    </ul>
+
+    <h3 class="guide-section__subtitle">Contraste (WCAG 2.1)</h3>
+    <dl class="contrasts">
+      @for (contrast of contrasts; track contrast.pair) {
+        <div class="contrasts__item">
+          <dt class="contrasts__pair">{{ contrast.pair }}</dt>
+          <dd class="contrasts__ratio">
+            <span class="contrasts__value">{{ contrast.ratio }}</span>
+            <span class="badge">{{ contrast.level }}</span>
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="guide-section" aria-labelledby="type-title">
+    <header class="guide-section__header">
+      <p class="guide-section__index">02</p>
+      <h2 class="guide-section__title" id="type-title">Tipografía</h2>
+      <p class="guide-section__text">
+        Marcellus para titulares, Jost para lectura e IBM Plex Mono para datos y etiquetas.
+      </p>
+    </header>
+
+    <ul class="type">
+      @for (sample of typeSamples; track sample.key) {
+        <li class="type__sample">
+          <p class="type__meta">{{ sample.name }} · {{ sample.font }} · {{ sample.meta }}</p>
+          <p [class]="'type__text type__text--' + sample.key">{{ sample.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="guide-section" aria-labelledby="space-title">
+    <header class="guide-section__header">
+      <p class="guide-section__index">03</p>
+      <h2 class="guide-section__title" id="space-title">Espaciado y rejilla</h2>
+      <p class="guide-section__text">
+        Escala de 4 px, rejilla mobile-first y contenedores de 1000 a 1200 px.
+      </p>
+    </header>
+
+    <ul class="scale">
+      @for (step of spacing; track step.token) {
+        <li class="scale__item">
+          <code class="scale__token">{{ step.token }}</code>
+          <span class="scale__bar" [style.width.px]="step.px" aria-hidden="true"></span>
+          <span class="scale__value">{{ step.px }} px</span>
+        </li>
+      }
+    </ul>
+
+    <dl class="system">
+      <div class="system__item">
+        <dt class="system__term">Móvil</dt>
+        <dd class="system__value">Hasta 767 px · una columna</dd>
+      </div>
+      <div class="system__item">
+        <dt class="system__term">Tablet</dt>
+        <dd class="system__value">Desde 768 px · dos columnas</dd>
+      </div>
+      <div class="system__item">
+        <dt class="system__term">Escritorio</dt>
+        <dd class="system__value">Desde 1440 px · contenedores de 1200 px</dd>
+      </div>
+      <div class="system__item">
+        <dt class="system__term">Radios</dt>
+        <dd class="system__value">$radius · 0.25rem</dd>
+      </div>
+      <div class="system__item">
+        <dt class="system__term">Transiciones</dt>
+        <dd class="system__value">$transition · 0.2s ease</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="guide-section" aria-labelledby="components-title">
+    <header class="guide-section__header">
+      <p class="guide-section__index">04</p>
+      <h2 class="guide-section__title" id="components-title">Componentes</h2>
+      <p class="guide-section__text">
+        Piezas reales del proyecto, no maquetas: los mismos estilos que se usan en las páginas.
+      </p>
+    </header>
+
+    <div class="specimen">
+      <h3 class="specimen__title">Botones</h3>
+      <div class="specimen__row">
+        <button class="button" type="button">Enviar inscripción</button>
+        <button class="button button--ghost" type="button">Inscribir otro vehículo</button>
+        <button class="button" type="button" disabled>Plazas agotadas</button>
+      </div>
+      <p class="specimen__note">
+        Clases globales <code>.button</code> y <code>.button--ghost</code> en
+        <code>src/styles/_components.scss</code>.
+      </p>
+    </div>
+
+    <div class="specimen">
+      <h3 class="specimen__title">Campos de formulario</h3>
+      <div class="specimen__fields">
+        <div class="field">
+          <label class="field__label" for="guide-email">
+            Correo electrónico <span class="field__required" aria-hidden="true">*</span>
+          </label>
+          <input class="field__input" id="guide-email" type="email" value="piloto@example.com" />
+          <p class="field__hint" id="guide-email-hint">Nunca compartimos tus datos.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="guide-phone">
+            Teléfono <span class="field__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="field__input"
+            id="guide-phone"
+            type="tel"
+            value="123"
+            aria-invalid="true"
+            aria-describedby="guide-phone-error"
+          />
+          <p class="field__error" id="guide-phone-error">
+            Introduce un teléfono español de 9 dígitos.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <h3 class="specimen__title">Enlace y etiqueta</h3>
+      <div class="specimen__row">
+        <a class="link" routerLink="/catalogo">Ver el catálogo completo</a>
+        <span class="badge">Rally</span>
+        <span class="badge badge--muted">Concentración</span>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <h3 class="specimen__title">Tarjeta de vehículo</h3>
+      <div class="specimen__card">
+        <app-vehicle-card [vehicle]="sampleVehicle" />
+      </div>
+      <p class="specimen__note">
+        Componente compartido <code>app-vehicle-card</code>: recibe un <code>Vehicle</code> por
+        <code>input.required</code> y se reutiliza en la portada y el catálogo.
+      </p>
+    </div>
+  </section>
+
+  <p class="guide__note">
+    Todos los valores viven en <code>src/styles/_variables.scss</code>. Cambiar un token actualiza
+    el resto del proyecto.
+  </p>
+</div>
