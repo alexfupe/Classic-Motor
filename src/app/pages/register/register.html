@@ -12,7 +12,9 @@
   @if (registration(); as request) {
     <section class="success" role="status" aria-labelledby="success-title">
       <p class="success__eyebrow">Solicitud registrada</p>
-      <h2 class="success__title" id="success-title">¡Gracias, {{ request.name }}!</h2>
+      <h2 class="success__title" id="success-title" #successTitle tabindex="-1">
+        ¡Gracias, {{ request.name }}!
+      </h2>
       <p class="success__text">
         Hemos recibido la inscripción de tu <strong>{{ request.vehicle }}</strong>
         ({{ request.year }}) en la categoría <strong>{{ request.category }}</strong>.

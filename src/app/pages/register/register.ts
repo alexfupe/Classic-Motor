@@ -1,4 +1,11 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -26,6 +33,17 @@ interface RegistrationRequest {
 export class Register {
   private readonly formBuilder = inject(FormBuilder);
   private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('formEl');
+  private readonly successTitle = viewChild<ElementRef<HTMLHeadingElement>>('successTitle');
+
+  constructor() {
+    // Al confirmar, el formulario desaparece: llevamos el foco al panel de éxito
+    // para que lectores de pantalla y teclado no se queden en <body>.
+    afterRenderEffect(() => {
+      if (this.registration()) {
+        this.successTitle()?.nativeElement.focus();
+      }
+    });
+  }
 
   readonly maxYear = new Date().getFullYear() - 25;
   readonly categories = ['Rally de regularidad', 'Concentración', 'Exhibición estática'];
@@ -47,7 +65,11 @@ export class Register {
   readonly form = this.formBuilder.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
     email: ['', [Validators.required, Validators.email]],
-    phone: ['', [Validators.required, Validators.pattern(/^(\+34\s?)?[6-9]\d{8}$/)]],
+    // Acepta 600000000, 600 000 000, 600-000-000 y el prefijo +34 opcional.
+    phone: [
+      '',
+      [Validators.required, Validators.pattern(/^(\+34\s?)?[6-9]\d{2}[\s-]?\d{3}[\s-]?\d{3}$/)],
+    ],
     vehicle: ['', [Validators.required, Validators.minLength(3)]],
     year: ['', [Validators.required, this.classicYear]],
     category: ['', [Validators.required]],
