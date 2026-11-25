@@ -1,1 +1,224 @@
-<h1>Registro</h1>
+<section class="intro">
+  <div class="intro__inner">
+    <p class="intro__eyebrow">Inscripción 2027</p>
+    <h1 class="intro__title">Inscribe tu vehículo</h1>
+    <p class="intro__text">
+      Plazo abierto hasta el 30 de abril de 2027. Plazas limitadas por orden de inscripción.
+    </p>
+  </div>
+</section>
+
+<section class="form-section">
+  @if (registration(); as request) {
+    <section class="success" role="status" aria-labelledby="success-title">
+      <p class="success__eyebrow">Solicitud registrada</p>
+      <h2 class="success__title" id="success-title">¡Gracias, {{ request.name }}!</h2>
+      <p class="success__text">
+        Hemos recibido la inscripción de tu <strong>{{ request.vehicle }}</strong>
+        ({{ request.year }}) en la categoría <strong>{{ request.category }}</strong>.
+      </p>
+      <p class="success__text">
+        Te escribiremos a <strong>{{ request.email }}</strong> para confirmar la verificación
+        técnica del viernes 21 de mayo.
+      </p>
+      <p class="success__note">Demostración académica: los datos no se envían a ningún servidor.</p>
+      <button class="button button--ghost success__button" type="button" (click)="registerAnother()">
+        Inscribir otro vehículo
+      </button>
+    </section>
+  } @else {
+    <h2 class="form-section__title">Datos de la solicitud</h2>
+    <p class="form-section__text">
+      Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.
+    </p>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate #formEl>
+      <fieldset class="form__group">
+        <legend class="form__legend">Datos de contacto</legend>
+
+        <div class="form__grid">
+          <div class="field field--full">
+            <label class="field__label" for="name">
+              Nombre y apellidos <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="name"
+              type="text"
+              formControlName="name"
+              autocomplete="name"
+              required
+              [attr.aria-invalid]="showError('name') ? 'true' : null"
+              [attr.aria-describedby]="showError('name') ? 'name-error' : null"
+            />
+            @if (showError('name')) {
+              <p class="field__error" id="name-error">{{ errorMessage('name') }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="email">
+              Correo electrónico <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              required
+              [attr.aria-invalid]="showError('email') ? 'true' : null"
+              [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+            />
+            @if (showError('email')) {
+              <p class="field__error" id="email-error">{{ errorMessage('email') }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="phone">
+              Teléfono <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+              required
+              [attr.aria-describedby]="
+                showError('phone') ? 'phone-hint phone-error' : 'phone-hint'
+              "
+              [attr.aria-invalid]="showError('phone') ? 'true' : null"
+            />
+            <p class="field__hint" id="phone-hint">Formato: 600 000 000 o +34 600 000 000.</p>
+            @if (showError('phone')) {
+              <p class="field__error" id="phone-error">{{ errorMessage('phone') }}</p>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group">
+        <legend class="form__legend">Datos del vehículo</legend>
+
+        <div class="form__grid">
+          <div class="field field--full">
+            <label class="field__label" for="vehicle">
+              Marca y modelo <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="vehicle"
+              type="text"
+              formControlName="vehicle"
+              autocomplete="off"
+              placeholder="Renault 8 Gordini"
+              required
+              [attr.aria-invalid]="showError('vehicle') ? 'true' : null"
+              [attr.aria-describedby]="showError('vehicle') ? 'vehicle-error' : null"
+            />
+            @if (showError('vehicle')) {
+              <p class="field__error" id="vehicle-error">{{ errorMessage('vehicle') }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="year">
+              Año de fabricación <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="year"
+              type="text"
+              formControlName="year"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="[0-9]{4}"
+              placeholder="1972"
+              required
+              [attr.aria-describedby]="showError('year') ? 'year-hint year-error' : 'year-hint'"
+              [attr.aria-invalid]="showError('year') ? 'true' : null"
+            />
+            <p class="field__hint" id="year-hint">
+              El vehículo debe tener al menos 25 años (fabricado en {{ maxYear }} o antes).
+            </p>
+            @if (showError('year')) {
+              <p class="field__error" id="year-error">{{ errorMessage('year') }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="category">
+              Categoría <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <select
+              class="field__select"
+              id="category"
+              formControlName="category"
+              required
+              [attr.aria-invalid]="showError('category') ? 'true' : null"
+              [attr.aria-describedby]="showError('category') ? 'category-error' : null"
+            >
+              <option value="" disabled>Selecciona una categoría</option>
+              @for (category of categories; track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+            @if (showError('category')) {
+              <p class="field__error" id="category-error">{{ errorMessage('category') }}</p>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__label" for="comments">
+          Historia del vehículo <span class="field__optional">(opcional)</span>
+        </label>
+        <textarea
+          class="field__textarea"
+          id="comments"
+          formControlName="comments"
+          rows="5"
+          [attr.aria-describedby]="
+            showError('comments') ? 'comments-hint comments-error' : 'comments-hint'
+          "
+          [attr.aria-invalid]="showError('comments') ? 'true' : null"
+        ></textarea>
+        <p class="field__hint" id="comments-hint">
+          Restauración, palmarés o anécdotas. Máximo 400 caracteres.
+        </p>
+        @if (showError('comments')) {
+          <p class="field__error" id="comments-error">{{ errorMessage('comments') }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <div class="check">
+          <input
+            class="check__input"
+            id="accept"
+            type="checkbox"
+            formControlName="accept"
+            required
+            [attr.aria-invalid]="showError('accept') ? 'true' : null"
+            [attr.aria-describedby]="showError('accept') ? 'accept-error' : null"
+          />
+          <label class="check__label" for="accept">
+            Acepto las bases de la prueba y el tratamiento de mis datos personales para la
+            organización del rally.
+          </label>
+        </div>
+        @if (showError('accept')) {
+          <p class="field__error" id="accept-error">{{ errorMessage('accept') }}</p>
+        }
+      </div>
+
+      <div class="form__actions">
+        <button class="button" type="submit">Enviar inscripción</button>
+        <p class="form__note">Formulario de demostración: no se envía nada a ningún servidor.</p>
+      </div>
+    </form>
+  }
+</section>
