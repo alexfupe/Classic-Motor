@@ -20,6 +20,11 @@
     background-color: $color-accent-hover;
   }
 
+  &:active {
+    border-color: $color-accent-active;
+    background-color: $color-accent-active;
+  }
+
   &:focus-visible {
     outline: 2px solid $color-text;
     outline-offset: 3px;
@@ -33,6 +38,11 @@
       border-color: $color-accent-hover;
       background-color: $color-surface-raised;
       color: $color-accent-hover;
+    }
+
+    &:active {
+      border-color: $color-accent-active;
+      color: $color-accent-active;
     }
   }
 

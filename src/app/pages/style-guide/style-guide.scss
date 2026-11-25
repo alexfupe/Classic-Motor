@@ -318,6 +318,21 @@
   }
 }
 
+.button--state-hover {
+  border-color: $color-accent-hover;
+  background-color: $color-accent-hover;
+}
+
+.button--state-focus {
+  outline: 2px solid $color-text;
+  outline-offset: 3px;
+}
+
+.button--state-active {
+  border-color: $color-accent-active;
+  background-color: $color-accent-active;
+}
+
 .link {
   padding-bottom: 2px;
   border-bottom: 1px solid $color-accent;

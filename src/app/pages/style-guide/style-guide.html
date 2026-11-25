@@ -123,11 +123,25 @@
       <div class="specimen__row">
         <button class="button" type="button">Enviar inscripción</button>
         <button class="button button--ghost" type="button">Inscribir otro vehículo</button>
-        <button class="button" type="button" disabled>Plazas agotadas</button>
       </div>
       <p class="specimen__note">
         Clases globales <code>.button</code> y <code>.button--ghost</code> en
         <code>src/styles/_components.scss</code>.
+      </p>
+    </div>
+
+    <div class="specimen">
+      <h3 class="specimen__title">Estados del botón</h3>
+      <div class="specimen__row">
+        <button class="button" type="button">Normal</button>
+        <button class="button button--state-hover" type="button">Hover</button>
+        <button class="button button--state-focus" type="button">Foco</button>
+        <button class="button button--state-active" type="button">Activo</button>
+        <button class="button" type="button" disabled>Deshabilitado</button>
+      </div>
+      <p class="specimen__note">
+        Estados forzados para la guía; en la web se activan con <code>:hover</code>,
+        <code>:focus-visible</code> y <code>:active</code>.
       </p>
     </div>
 
