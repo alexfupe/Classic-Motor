@@ -15,6 +15,28 @@ body {
   line-height: 1.6;
 }
 
+// Enlace de salto: invisible hasta que recibe foco con Tab.
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: $space-2;
+  z-index: 100;
+  padding: $space-2 $space-3;
+  background-color: $color-accent;
+  color: $color-bg;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:focus {
+    top: $space-2;
+    outline: 2px solid $color-text;
+    outline-offset: 2px;
+  }
+}
+
 h1, h2, h3 {
   font-family: $font-heading;
   font-weight: 400;

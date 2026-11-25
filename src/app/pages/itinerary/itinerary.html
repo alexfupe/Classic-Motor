@@ -22,7 +22,14 @@
     <ul class="day-nav__list">
       @for (day of days(); track day.id) {
         <li class="day-nav__item">
-          <a class="day-nav__link" [href]="'#dia-' + day.id">{{ day.label }}</a>
+          <!-- Con <base href="/"> un "#dia-1" saltaría a Inicio; la ruta absoluta evita el fallo.
+               Angular ignora scroll-margin-top, así que el scroll se hace aquí. -->
+          <a
+            class="day-nav__link"
+            [href]="'/itinerario#dia-' + day.id"
+            (click)="goToDay($event, day.id)"
+            >{{ day.label }}</a
+          >
         </li>
       }
     </ul>

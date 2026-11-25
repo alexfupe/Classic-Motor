@@ -29,4 +29,13 @@ export class Itinerary implements OnInit {
       },
     });
   }
+
+  goToDay(event: Event, id: number): void {
+    event.preventDefault();
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document
+      .getElementById(`dia-${id}`)
+      ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', `/itinerario#dia-${id}`);
+  }
 }
