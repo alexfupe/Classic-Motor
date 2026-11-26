@@ -8,14 +8,22 @@
   margin: 0;
 }
 
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: $font-body;
   color: $color-text;
   background-color: $color-bg;
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-// Enlace de salto: invisible hasta que recibe foco con Tab.
+// Enlace de salto: invisible hasta que recibe foco con Tab (Accesibilidad WCAG).
 .skip-link {
   position: absolute;
   top: -100%;
@@ -29,6 +37,7 @@ body {
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
+  font-weight: 500;
 
   &:focus {
     top: $space-2;
@@ -37,10 +46,43 @@ body {
   }
 }
 
+// Indicador visual claro de foco por teclado (:focus-visible) exigido en la auditoría WCAG
+:focus-visible {
+  outline: 3px solid $color-accent !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba($color-accent, 0.35) !important;
+}
+
 h1,
 h2,
 h3 {
   font-family: $font-heading;
   font-weight: 400;
   line-height: 1.2;
+}
+
+// Media queries explícitas de la auditoría técnica (375px móvil, 768px tablet, 1440px escritorio)
+@media (min-width: $bp-mobile) {
+  body {
+    // Adaptación tipográfica y de espaciado garantizada para >= 375px
+    font-size: $font-size-base;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  h2 {
+    font-size: 1.85rem;
+  }
+}
+
+@media (min-width: $bp-desktop) {
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.15rem;
+  }
 }

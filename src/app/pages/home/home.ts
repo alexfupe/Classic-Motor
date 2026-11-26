@@ -1,6 +1,5 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Vehicle } from '../../core/models/vehicle';
 import { VehicleService } from '../../core/services/vehicle';
 import { VehicleCard } from '../../shared/vehicle-card/vehicle-card';
 
@@ -13,13 +12,13 @@ import { VehicleCard } from '../../shared/vehicle-card/vehicle-card';
 export class Home implements OnInit {
   private readonly vehicleService = inject(VehicleService);
 
-  readonly vehicles = signal<Vehicle[]>([]);
+  // Consumo reactivo directo de la señal del servicio
+  readonly vehicles = this.vehicleService.vehicles;
   readonly featured = computed(() => this.vehicles().filter((vehicle) => vehicle.featured));
 
   ngOnInit(): void {
-    this.vehicleService.getVehicles().subscribe({
-      next: (data) => this.vehicles.set(data),
-      error: (err) => console.error('No se pudieron cargar los destacados', err),
+    this.vehicleService.cargarVehiculos().subscribe({
+      error: (err) => console.error('Error al cargar los vehículos destacados:', err),
     });
   }
 }

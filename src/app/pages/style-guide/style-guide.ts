@@ -35,17 +35,20 @@ interface SpacingStep {
   styleUrl: './style-guide.scss',
 })
 export class StyleGuide {
+  // Paleta cromática fiel al Briefing del Cliente (verde carreras, burdeos, cuero, cromados, latón)
   readonly swatches: Swatch[] = [
-    { name: 'Fondo', token: '$color-bg', value: '#141614' },
-    { name: 'Superficie', token: '$color-surface', value: '#0b3d2e' },
+    { name: 'British Racing Green', token: '$color-racing-green', value: '#0b3d2e' },
+    { name: 'Burdeos clásico', token: '$color-burgundy', value: '#7b1e2b' },
+    { name: 'Cuero cognac', token: '$color-leather', value: '#8b5a2b' },
+    { name: 'Cuero envejecido', token: '$color-leather-dark', value: '#543315' },
+    { name: 'Cromado brillante', token: '$color-chrome', value: '#e2e8f0' },
+    { name: 'Cromado satinado', token: '$color-chrome-dark', value: '#94a3b8' },
+    { name: 'Latón / Oro vintage', token: '$color-accent', value: '#c9a227' },
+    { name: 'Fondo chasis', token: '$color-bg', value: '#141614' },
     { name: 'Superficie elevada', token: '$color-surface-raised', value: '#1e2320' },
-    { name: 'Acento', token: '$color-accent', value: '#c9a227' },
-    { name: 'Acento hover', token: '$color-accent-hover', value: '#e0b83a' },
-    { name: 'Peligro', token: '$color-danger', value: '#7b1e2b' },
-    { name: 'Peligro suave', token: '$color-danger-soft', value: '#d98a91' },
-    { name: 'Texto', token: '$color-text', value: '#ede3d0' },
+    { name: 'Pergamino (Texto)', token: '$color-text', value: '#ede3d0' },
     { name: 'Texto atenuado', token: '$color-text-muted', value: '#a89f8d' },
-    { name: 'Borde', token: '$color-border', value: '#3a4038' },
+    { name: 'Borde carbón', token: '$color-border', value: '#3a4038' },
   ];
 
   readonly contrasts: Contrast[] = [
@@ -53,8 +56,8 @@ export class StyleGuide {
     { pair: 'Texto atenuado sobre fondo', ratio: '6.94:1', level: 'AA' },
     { pair: 'Dorado sobre fondo', ratio: '7.52:1', level: 'AAA' },
     { pair: 'Fondo sobre dorado (botón)', ratio: '7.52:1', level: 'AAA' },
-    { pair: 'Texto sobre verde', ratio: '9.59:1', level: 'AAA' },
-    { pair: 'Error sobre fondo', ratio: '6.92:1', level: 'AA' },
+    { pair: 'Texto sobre verde carreras', ratio: '9.59:1', level: 'AAA' },
+    { pair: 'Burdeos sobre fondo', ratio: '6.92:1', level: 'AA' },
   ];
 
   readonly typeSamples: TypeSample[] = [

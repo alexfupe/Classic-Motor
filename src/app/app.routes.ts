@@ -2,14 +2,15 @@ import { Routes } from '@angular/router';
 import { vehicleResolver, vehicleTitle } from './core/resolvers/vehicle-resolver';
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'inicio', pathMatch: 'full' },
   {
-    path: '',
-    title: 'Inicio - Rally Classic Motor',
+    path: 'inicio',
+    title: 'Inicio · Classic Motor Club',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
     path: 'catalogo',
-    title: 'Catálogo - Rally Classic Motor',
+    title: 'Catálogo · Classic Motor Club',
     loadComponent: () => import('./pages/catalog/catalog').then((m) => m.Catalog),
   },
   {
@@ -21,23 +22,23 @@ export const routes: Routes = [
   },
   {
     path: 'itinerario',
-    title: 'Itinerario - Rally Classic Motor',
+    title: 'Itinerario · Classic Motor Club',
     loadComponent: () => import('./pages/itinerary/itinerary').then((m) => m.Itinerary),
   },
   {
     path: 'registro',
-    title: 'Registro - Rally Classic Motor',
+    title: 'Registro · Classic Motor Club',
     loadComponent: () => import('./pages/register/register').then((m) => m.Register),
   },
   {
     path: 'guia-estilo',
-    title: 'Guía de estilo - Rally Classic Motor',
+    title: 'Guía de estilo · Classic Motor Club',
     loadComponent: () => import('./pages/style-guide/style-guide').then((m) => m.StyleGuide),
   },
-  // Siempre la última: cualquier ruta desconocida muestra el 404.
+  // Siempre la última ruta: cualquier ruta desconocida muestra el 404 (patrón visto en clase)
   {
     path: '**',
-    title: 'Página no encontrada - Rally Classic Motor',
+    title: 'No encontrada · Classic Motor Club',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];

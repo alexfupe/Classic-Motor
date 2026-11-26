@@ -28,7 +28,7 @@
 <section class="featured">
   <header class="featured__header">
     <h2 class="featured__title">Vehículos destacados</h2>
-    <p class="featured__text">Una selección de las piezas que se verán en el paddock.</p>
+    <p class="featured__text">Una selección de las piezas más emblemáticas del paddock.</p>
   </header>
 
   <ul class="featured__list">
@@ -41,13 +41,15 @@
 
   <p class="featured__more">
     <a class="featured__link" routerLink="/catalogo">Ver el catálogo completo</a>
+    <span class="featured__separator">·</span>
+    <a class="featured__link" routerLink="/catalogo" [queryParams]="{ categoria: 'Rally' }">Ver categoría Rally</a>
   </p>
 </section>
 
 <section class="location">
   <header class="location__header">
     <h2 class="location__title">Dónde nos encontramos</h2>
-    <p class="location__text">Punto de encuentro, verificaciones y briefing de la primera etapa.</p>
+    <p class="location__text">Punto de encuentro, verificaciones técnicas y briefing de la primera etapa.</p>
   </header>
 
   <div class="location__map">

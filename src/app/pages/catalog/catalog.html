@@ -6,6 +6,49 @@
     </p>
   </header>
 
+  <!-- Filtros rápidos por categoría con routerLink y queryParams (patrón visto en clase en la pizzería) -->
+  <nav class="catalog__quick-filters" aria-label="Filtro rápido por categoría">
+    <a
+      class="catalog__quick-link"
+      [class.catalog__quick-link--active]="selectedCategory() === 'Todas'"
+      routerLink="/catalogo"
+      (click)="seleccionarCategoria('Todas')"
+      >Todas</a
+    >
+    <a
+      class="catalog__quick-link"
+      [class.catalog__quick-link--active]="selectedCategory() === 'Rally'"
+      routerLink="/catalogo"
+      [queryParams]="{ categoria: 'Rally' }"
+      (click)="seleccionarCategoria('Rally')"
+      >Rally</a
+    >
+    <a
+      class="catalog__quick-link"
+      [class.catalog__quick-link--active]="selectedCategory() === 'GT'"
+      routerLink="/catalogo"
+      [queryParams]="{ categoria: 'GT' }"
+      (click)="seleccionarCategoria('GT')"
+      >GT</a
+    >
+    <a
+      class="catalog__quick-link"
+      [class.catalog__quick-link--active]="selectedCategory() === 'Deportivo'"
+      routerLink="/catalogo"
+      [queryParams]="{ categoria: 'Deportivo' }"
+      (click)="seleccionarCategoria('Deportivo')"
+      >Deportivo</a
+    >
+    <a
+      class="catalog__quick-link"
+      [class.catalog__quick-link--active]="selectedCategory() === 'Turismo'"
+      routerLink="/catalogo"
+      [queryParams]="{ categoria: 'Turismo' }"
+      (click)="seleccionarCategoria('Turismo')"
+      >Turismo</a
+    >
+  </nav>
+
   <form class="catalog__filters" (submit)="$event.preventDefault()">
     <div class="catalog__field">
       <label class="catalog__label" for="search">Buscar</label>
@@ -25,7 +68,7 @@
       <select
         class="catalog__control"
         id="category"
-        [value]="category()"
+        [value]="selectedCategory()"
         (change)="onCategory($event)"
       >
         @for (item of categories(); track item) {
@@ -47,13 +90,13 @@
   </form>
 
   <p class="catalog__count" role="status">
-    {{ filtered().length }} de {{ vehicles().length }} vehículos
+    {{ filtered().length }} de {{ vehicles().length }} vehículos disponibles
   </p>
 
   @if (loading()) {
-    <p class="catalog__status">Cargando catálogo…</p>
+    <p class="catalog__status">Cargando catálogo desde el archivo mock JSON…</p>
   } @else if (filtered().length === 0) {
-    <p class="catalog__status">Ningún vehículo coincide con la búsqueda.</p>
+    <p class="catalog__status">Ningún vehículo coincide con la búsqueda actual.</p>
   } @else {
     <ul class="catalog__list">
       @for (vehicle of filtered(); track vehicle.id) {

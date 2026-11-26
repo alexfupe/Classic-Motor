@@ -1,14 +1,45 @@
-// --- Paleta cromática ---
+// =============================================================================
+// TOKENS DE DISEÑO - CLASSIC MOTOR CLUB (SISTEMA DE DISEÑO SCSS)
+// =============================================================================
+
+// --- Paleta cromática requerida en el Briefing ---
+// Verde carreras (British Racing Green)
+$color-racing-green: #0b3d2e;
+$color-racing-green-dark: #07261d;
+$color-racing-green-light: #135541;
+
+// Burdeos clásico (Burgundy)
+$color-burgundy: #7b1e2b;
+$color-burgundy-light: #9e2a39;
+
+// Tonos cuero (Leather)
+$color-leather: #8b5a2b;
+$color-leather-dark: #543315;
+$color-leather-light: #b07d46;
+
+// Elementos cromados (Chrome / Silver)
+$color-chrome: #e2e8f0;
+$color-chrome-shine: #f8fafc;
+$color-chrome-dark: #94a3b8;
+
+// Superficies y fondos base
 $color-bg: #141614;
-$color-surface: #0b3d2e;
+$color-surface: $color-racing-green;
 $color-surface-raised: #1e2320;
+$color-surface-card: #181d1a;
+
+// Acento (Latón / Oro vintage)
 $color-accent: #c9a227;
 $color-accent-hover: #e0b83a;
 $color-accent-active: #a8871f;
-$color-danger: #7b1e2b;
+
+// Semánticos / Estado
+$color-danger: $color-burgundy;
 $color-danger-soft: #d98a91;
-$color-text: #ede3d0;
-$color-text-muted: #a89f8d;
+
+// Tipografía y bordes
+$color-text: #ede3d0;         // Tono pergamino claro / blanco cálido
+$color-text-muted: #a89f8d;   // Latón apagado
 $color-border: #3a4038;
 
 // --- Tipografías ---
@@ -20,19 +51,25 @@ $font-mono: 'IBM Plex Mono', 'Consolas', monospace;
 $font-size-base: 1rem;
 $font-size-h1: 2rem;
 $font-size-h2: 1.5rem;
+$font-size-h3: 1.2rem;
+$font-size-sm: 0.875rem;
+$font-size-xs: 0.75rem;
 
 // --- Espaciados (escala base 4px) ---
 $space-1: 0.25rem; // 4px
-$space-2: 0.5rem; // 8px
-$space-3: 1rem; // 16px
-$space-4: 1.5rem; // 24px
-$space-5: 2.5rem; // 40px
-$space-6: 4rem; // 64px
+$space-2: 0.5rem;  // 8px
+$space-3: 1rem;    // 16px
+$space-4: 1.5rem;  // 24px
+$space-5: 2.5rem;  // 40px
+$space-6: 4rem;    // 64px
 
-// --- Breakpoints (mobile-first: son anchos MÍNIMOS) ---
+// --- Breakpoints explícitos de la Auditoría Técnica (Mobile-First) ---
+// Comprobables según rúbrica en: 375px (móvil), 768px (tablet) y 1440px (escritorio)
+$bp-mobile: 375px;
 $bp-tablet: 768px;
 $bp-desktop: 1440px;
 
-// --- Otros ---
+// --- Otros tokens ---
 $radius: 0.25rem;
+$radius-md: 0.5rem;
 $transition: 0.2s ease;

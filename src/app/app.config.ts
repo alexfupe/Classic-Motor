@@ -1,11 +1,11 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
+  PreloadAllModules,
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
   withPreloading,
-  PreloadAllModules,
 } from '@angular/router';
 import { routes } from './app.routes';
 
@@ -14,15 +14,15 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      // Los parámetros de ruta, query params y datos de resolvers llegan a los
-      // inputs del componente si se llaman igual (patrón de clase).
+      // Parámetros de la ruta, query params, data y resolvers
+      // Si el componente tiene un input con el mismo nombre que el parámetro que llega por la url => rellénalo
       withComponentInputBinding(),
-      // Tras arrancar, descarga en segundo plano los chunks lazy.
+      // Tras arrancar, descarga en segundo plano las rutas (lazy)
       withPreloading(PreloadAllModules),
-      // Con datos que llegan por HTTP, restaurar la posición anterior es poco fiable
-      // (se calcula antes de que existan las tarjetas): cada navegación empieza arriba.
-      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      // Al cambiar de ruta vuelve arriba del todo
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
     ),
+    // Consumo de datos desde un archivo JSON local (mock JSON)
     provideHttpClient(withFetch()),
   ],
 };
