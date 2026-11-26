@@ -1,0 +1,50 @@
+<nav class="breadcrumb" aria-label="Migas de pan">
+  <ol class="breadcrumb__list">
+    <li class="breadcrumb__item">
+      <a class="breadcrumb__link" routerLink="/catalogo">Catálogo</a>
+    </li>
+    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+      {{ vehicle().brand }} {{ vehicle().name }}
+    </li>
+  </ol>
+</nav>
+
+<article class="detail">
+  <figure class="detail__figure">
+    <img
+      class="detail__image"
+      [src]="vehicle().image"
+      [alt]="vehicle().brand + ' ' + vehicle().name + ' de ' + vehicle().year"
+    />
+  </figure>
+
+  <div class="detail__body">
+    <p class="detail__meta">{{ vehicle().category }} · {{ vehicle().year }}</p>
+    <h1 class="detail__title">{{ vehicle().brand }} {{ vehicle().name }}</h1>
+    <p class="detail__history">{{ vehicle().history }}</p>
+
+    <dl class="detail__specs">
+      <div class="detail__spec">
+        <dt class="detail__term">Año</dt>
+        <dd class="detail__value">{{ vehicle().year }}</dd>
+      </div>
+      <div class="detail__spec">
+        <dt class="detail__term">Categoría</dt>
+        <dd class="detail__value">{{ vehicle().category }}</dd>
+      </div>
+      <div class="detail__spec">
+        <dt class="detail__term">Potencia</dt>
+        <dd class="detail__value">{{ vehicle().power }} CV</dd>
+      </div>
+      <div class="detail__spec">
+        <dt class="detail__term">Motor</dt>
+        <dd class="detail__value">{{ vehicle().engine }}</dd>
+      </div>
+    </dl>
+
+    <div class="detail__actions">
+      <a class="button" routerLink="/registro">Inscribir este vehículo</a>
+      <a class="button button--ghost" routerLink="/catalogo">Volver al catálogo</a>
+    </div>
+  </div>
+</article>

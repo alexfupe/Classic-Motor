@@ -1,11 +1,4 @@
-import {
-  afterRenderEffect,
-  Component,
-  ElementRef,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,

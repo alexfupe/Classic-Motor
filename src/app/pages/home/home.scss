@@ -2,7 +2,8 @@
 
 .hero {
   border-bottom: 1px solid $color-border;
-  background-image: linear-gradient(rgba(20, 22, 20, 0.86), rgba(20, 22, 20, 0.94)),
+  background-image:
+    linear-gradient(rgba(20, 22, 20, 0.86), rgba(20, 22, 20, 0.94)),
     url('/images/vehicles/lancia-stratos.jpg');
   background-position: center;
   background-size: cover;
@@ -131,7 +132,9 @@
     letter-spacing: 0.1em;
     text-decoration: none;
     text-transform: uppercase;
-    transition: color $transition, border-color $transition;
+    transition:
+      color $transition,
+      border-color $transition;
 
     &:hover {
       border-color: $color-accent-hover;

@@ -72,7 +72,9 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color $transition, color $transition;
+    transition:
+      background-color $transition,
+      color $transition;
 
     &:hover {
       background-color: $color-accent;

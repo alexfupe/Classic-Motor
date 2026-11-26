@@ -1,14 +1,16 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, shareReplay } from 'rxjs';
 import { ScheduleDay } from '../models/schedule';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ScheduleService {
   private readonly http = inject(HttpClient);
   private readonly url = '/data/schedule.json';
 
+  private readonly schedule$ = this.http.get<ScheduleDay[]>(this.url).pipe(shareReplay(1));
+
   getSchedule(): Observable<ScheduleDay[]> {
-    return this.http.get<ScheduleDay[]>(this.url);
+    return this.schedule$;
   }
 }

@@ -7,7 +7,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })
-
 export class Footer {
   readonly year = new Date().getFullYear();
 }

@@ -1,7 +1,8 @@
 @use '../../../styles/variables' as *;
 
 .page-intro {
-  background-image: linear-gradient(rgba(20, 22, 20, 0.88), rgba(20, 22, 20, 0.96)),
+  background-image:
+    linear-gradient(rgba(20, 22, 20, 0.88), rgba(20, 22, 20, 0.96)),
     url('/images/vehicles/renault-8-gordini.jpg');
   background-position: center;
   background-size: cover;

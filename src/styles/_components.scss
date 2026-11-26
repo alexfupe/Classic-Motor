@@ -13,7 +13,10 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color $transition, border-color $transition, color $transition;
+  transition:
+    background-color $transition,
+    border-color $transition,
+    color $transition;
 
   &:hover {
     border-color: $color-accent-hover;

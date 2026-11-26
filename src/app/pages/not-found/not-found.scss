@@ -1,0 +1,41 @@
+@use '../../../styles/variables' as *;
+
+.not-found {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: $space-6 $space-4;
+  text-align: center;
+
+  &__code {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin-top: $space-2;
+    color: $color-text;
+    font-size: 2.2rem;
+  }
+
+  &__text {
+    margin-top: $space-3;
+    color: $color-text-muted;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-3;
+    margin-top: $space-5;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .not-found__title {
+    font-size: 3rem;
+  }
+}

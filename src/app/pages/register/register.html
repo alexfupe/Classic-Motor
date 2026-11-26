@@ -16,15 +16,20 @@
         ¡Gracias, {{ request.name }}!
       </h2>
       <p class="success__text">
-        Hemos recibido la inscripción de tu <strong>{{ request.vehicle }}</strong>
-        ({{ request.year }}) en la categoría <strong>{{ request.category }}</strong>.
+        Hemos recibido la inscripción de tu <strong>{{ request.vehicle }}</strong> ({{
+          request.year
+        }}) en la categoría <strong>{{ request.category }}</strong>.
       </p>
       <p class="success__text">
         Te escribiremos a <strong>{{ request.email }}</strong> para confirmar la verificación
         técnica del viernes 21 de mayo.
       </p>
       <p class="success__note">Demostración académica: los datos no se envían a ningún servidor.</p>
-      <button class="button button--ghost success__button" type="button" (click)="registerAnother()">
+      <button
+        class="button button--ghost success__button"
+        type="button"
+        (click)="registerAnother()"
+      >
         Inscribir otro vehículo
       </button>
     </section>
@@ -88,9 +93,7 @@
               formControlName="phone"
               autocomplete="tel"
               required
-              [attr.aria-describedby]="
-                showError('phone') ? 'phone-hint phone-error' : 'phone-hint'
-              "
+              [attr.aria-describedby]="showError('phone') ? 'phone-hint phone-error' : 'phone-hint'"
               [attr.aria-invalid]="showError('phone') ? 'true' : null"
             />
             <p class="field__hint" id="phone-hint">Formato: 600 000 000 o +34 600 000 000.</p>

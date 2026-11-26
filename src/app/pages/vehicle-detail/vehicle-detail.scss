@@ -1,0 +1,131 @@
+@use '../../../styles/variables' as *;
+
+.breadcrumb {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $space-3 $space-4 0;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: $color-text-muted;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__item + &__item::before {
+    content: '/';
+    margin-right: $space-2;
+    color: $color-border;
+  }
+
+  &__link {
+    color: $color-accent;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-accent-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 3px;
+    }
+  }
+
+  &__item--current {
+    color: $color-text-muted;
+  }
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $space-4 $space-4 $space-6;
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+  }
+
+  &__meta {
+    color: $color-accent;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin-top: $space-2;
+    color: $color-text;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  &__history {
+    margin-top: $space-3;
+    color: $color-text-muted;
+    max-width: 56ch;
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+    margin: $space-4 0 0;
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+  }
+
+  &__term {
+    color: $color-text-muted;
+    font-family: $font-mono;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    margin: $space-1 0 0;
+    color: $color-text;
+    font-size: 1.05rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: $space-5;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .detail {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    padding-top: $space-5;
+  }
+
+  .detail__title {
+    font-size: 2.5rem;
+  }
+}

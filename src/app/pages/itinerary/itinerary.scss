@@ -1,7 +1,8 @@
 @use '../../../styles/variables' as *;
 
 .page-intro {
-  background-image: linear-gradient(rgba(20, 22, 20, 0.88), rgba(20, 22, 20, 0.96)),
+  background-image:
+    linear-gradient(rgba(20, 22, 20, 0.88), rgba(20, 22, 20, 0.96)),
     url('/images/vehicles/jaguar-e-type.jpg');
   background-position: center;
   background-size: cover;
@@ -49,7 +50,9 @@
     font-size: 0.78rem;
     letter-spacing: 0.06em;
     text-decoration: none;
-    transition: border-color $transition, color $transition;
+    transition:
+      border-color $transition,
+      color $transition;
 
     &:hover {
       border-color: $color-accent;

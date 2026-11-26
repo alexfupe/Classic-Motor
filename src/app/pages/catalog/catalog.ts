@@ -37,8 +37,7 @@ export class Catalog implements OnInit {
     const decade = this.decade();
 
     return this.vehicles().filter((vehicle) => {
-      const matchesText =
-        !term || `${vehicle.brand} ${vehicle.name}`.toLowerCase().includes(term);
+      const matchesText = !term || `${vehicle.brand} ${vehicle.name}`.toLowerCase().includes(term);
       const matchesCategory = category === 'Todas' || vehicle.category === category;
       const matchesDecade =
         decade === 'Todas' || String(Math.floor(vehicle.year / 10) * 10) === decade;
@@ -65,11 +64,11 @@ export class Catalog implements OnInit {
   }
 
   onCategory(event: Event): void {
-    this.category.set((event.target as HTMLSelectElement).value);
+    this.category.set((event.target as HTMLSelectElement).value || 'Todas');
   }
 
   onDecade(event: Event): void {
-    this.decade.set((event.target as HTMLSelectElement).value);
+    this.decade.set((event.target as HTMLSelectElement).value || 'Todas');
   }
 
   clearFilters(): void {

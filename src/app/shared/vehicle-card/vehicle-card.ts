@@ -1,9 +1,10 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Vehicle } from '../../core/models/vehicle';
 
 @Component({
   selector: 'app-vehicle-card',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './vehicle-card.html',
   styleUrl: './vehicle-card.scss',
 })

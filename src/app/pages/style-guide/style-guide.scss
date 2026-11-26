@@ -1,11 +1,8 @@
 @use '../../../styles/variables' as *;
 
 .page-intro {
-  background-image: radial-gradient(
-      circle at 85% 20%,
-      rgba(201, 162, 39, 0.18),
-      transparent 45%
-    ),
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(201, 162, 39, 0.18), transparent 45%),
     linear-gradient(135deg, rgba(11, 61, 46, 0.95), rgba(20, 22, 20, 1));
 }
 
@@ -341,7 +338,9 @@
   letter-spacing: 0.1em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: color $transition, border-color $transition;
+  transition:
+    color $transition,
+    border-color $transition;
 
   &:hover {
     border-color: $color-accent-hover;

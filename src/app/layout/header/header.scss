@@ -64,7 +64,9 @@
     text-decoration: none;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    transition: color $transition, border-color $transition;
+    transition:
+      color $transition,
+      border-color $transition;
 
     &:hover {
       color: $color-accent;

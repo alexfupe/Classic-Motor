@@ -9,7 +9,11 @@
 
   <div class="vehicle-card__body">
     <p class="vehicle-card__meta">{{ vehicle().category }} · {{ vehicle().year }}</p>
-    <h2 class="vehicle-card__name">{{ vehicle().brand }} {{ vehicle().name }}</h2>
+    <h2 class="vehicle-card__name">
+      <a class="vehicle-card__link" [routerLink]="['/catalogo', vehicle().id]">
+        {{ vehicle().brand }} {{ vehicle().name }}
+      </a>
+    </h2>
 
     <dl class="vehicle-card__specs">
       <div class="vehicle-card__spec">

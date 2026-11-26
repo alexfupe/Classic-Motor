@@ -5,10 +5,10 @@ jornadas, formulario de inscripción y guía de estilo del sistema de diseño.
 
 Proyecto académico de la asignatura **Desarrollo de Interfaces Web** (DAW).
 
-| | |
-| --- | --- |
-| **Repositorio** | _pendiente de publicar en GitHub_ |
-| **Producción** | _pendiente de desplegar en Vercel o Netlify_ |
+|                 |                                              |
+| --------------- | -------------------------------------------- |
+| **Repositorio** | _pendiente de publicar en GitHub_            |
+| **Producción**  | _pendiente de desplegar en Vercel o Netlify_ |
 
 ---
 
@@ -22,14 +22,14 @@ Proyecto académico de la asignatura **Desarrollo de Interfaces Web** (DAW).
 
 ## Páginas
 
-| Ruta | Contenido |
-| --- | --- |
-| `/` | Portada: hero, datos del evento, vehículos destacados y mapa de la sede. |
-| `/catalogo` | Catálogo de 11 vehículos con búsqueda, filtros por categoría y década. |
-| `/itinerario` | Cronograma semántico de 3 días y 11 etapas + mapa del recorrido. |
-| `/registro` | Formulario reactivo de inscripción con confirmación. |
-| `/guia-estilo` | Guía viva: color, tipografía, espaciado y componentes reales. |
-| `**` | Redirección a la portada. |
+| Ruta           | Contenido                                                                |
+| -------------- | ------------------------------------------------------------------------ |
+| `/`            | Portada: hero, datos del evento, vehículos destacados y mapa de la sede. |
+| `/catalogo`    | Catálogo de 11 vehículos con búsqueda, filtros por categoría y década.   |
+| `/itinerario`  | Cronograma semántico de 3 días y 11 etapas + mapa del recorrido.         |
+| `/registro`    | Formulario reactivo de inscripción con confirmación.                     |
+| `/guia-estilo` | Guía viva: color, tipografía, espaciado y componentes reales.            |
+| `**`           | Redirección a la portada.                                                |
 
 ## Puesta en marcha
 
