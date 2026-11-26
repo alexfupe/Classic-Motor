@@ -124,7 +124,7 @@ export class StyleGuide {
     engine: '2.4 L Dino V6',
     history:
       'El primer coche diseñado específicamente para ganar rallyes. Encadenó tres títulos mundiales de constructores entre 1974 y 1976.',
-    image: '/images/vehicles/lancia-stratos.jpg',
+    image: 'images/vehicles/lancia-stratos.jpg',
     featured: true,
   };
 }

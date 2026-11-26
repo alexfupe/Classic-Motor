@@ -6,7 +6,7 @@ import { Vehicle } from '../models/vehicle';
 @Service()
 export class VehicleService {
   private readonly http = inject(HttpClient);
-  private readonly url = '/data/vehicles.json';
+  private readonly url = 'data/vehicles.json';
 
   // Signal privada y modificable: solo este servicio la podrá cambiar (patrón visto en clase)
   private readonly _vehicles = signal<Vehicle[]>([]);

@@ -12,7 +12,7 @@ const vehicle: Vehicle = {
   power: 120,
   engine: '1.6 BDA 16v',
   history: 'Homologado para el Grupo 2.',
-  image: '/images/vehicles/ford-escort-rs1600.jpg',
+  image: 'images/vehicles/ford-escort-rs1600.jpg',
   featured: true,
 };
 

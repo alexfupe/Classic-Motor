@@ -8,7 +8,7 @@
     "power": 120,
     "engine": "1.6 BDA 16v",
     "history": "Homologado para el Grupo 2, fue uno de los primeros rallyes con motor de 16 válvulas y sentó las bases de la saga Escort RS.",
-    "image": "/images/vehicles/ford-escort-rs1600.jpg",
+    "image": "images/vehicles/ford-escort-rs1600.jpg",
     "featured": false
   },
   {
@@ -20,7 +20,7 @@
     "power": 75,
     "engine": "1275 cc A-Series",
     "history": "Ganó el Rally de Montecarlo en 1964, 1965 y 1967 con un coche pequeño, ligero y asequible. Icono de la cultura británica de los sesenta.",
-    "image": "/images/vehicles/mini-cooper-s.jpg",
+    "image": "images/vehicles/mini-cooper-s.jpg",
     "featured": false
   },
   {
@@ -32,7 +32,7 @@
     "power": 210,
     "engine": "2.7 L bóxer 6",
     "history": "Versión aligerada y homologada para el Grupo 4, célebre por su alerón trasero tipo cola de pato. Referencia de los 911 de competición.",
-    "image": "/images/vehicles/porsche-911-rs27.jpg",
+    "image": "images/vehicles/porsche-911-rs27.jpg",
     "featured": true
   },
   {
@@ -44,7 +44,7 @@
     "power": 138,
     "engine": "1.6 L Renault",
     "history": "Coupé ligero de motor trasero que dominó los rallyes europeos y venció en el Montecarlo de 1971 con Ove Andersson al volante.",
-    "image": "/images/vehicles/alpine-a110.jpg",
+    "image": "images/vehicles/alpine-a110.jpg",
     "featured": false
   },
   {
@@ -56,7 +56,7 @@
     "power": 190,
     "engine": "2.4 L Dino V6",
     "history": "El primer coche diseñado específicamente para ganar rallyes. Encadenó tres títulos mundiales de constructores entre 1974 y 1976.",
-    "image": "/images/vehicles/lancia-stratos.jpg",
+    "image": "images/vehicles/lancia-stratos.jpg",
     "featured": true
   },
   {
@@ -68,7 +68,7 @@
     "power": 151,
     "engine": "2.4 L L24 6 cilindros",
     "history": "Deportivo japonés de motor delantero y tracción trasera que brilló en el Safari africano y popularizó los coupés nipones en Europa.",
-    "image": "/images/vehicles/datsun-240z.jpg",
+    "image": "images/vehicles/datsun-240z.jpg",
     "featured": false
   },
   {
@@ -80,7 +80,7 @@
     "power": 95,
     "engine": "1.1 L Gordini",
     "history": "La Copa Gordini convirtió a este pequeño turismo en la escuela de pilotos de toda una generación en Francia y en España.",
-    "image": "/images/vehicles/renault-8-gordini.jpg",
+    "image": "images/vehicles/renault-8-gordini.jpg",
     "featured": false
   },
   {
@@ -92,7 +92,7 @@
     "power": 140,
     "engine": "2.0 L twincam 16v",
     "history": "Tres títulos mundiales de constructores (1977, 1978 y 1980) con una berlina de calle transformada por Abarth en máquina de rally.",
-    "image": "/images/vehicles/fiat-131-abarth.jpg",
+    "image": "images/vehicles/fiat-131-abarth.jpg",
     "featured": false
   },
   {
@@ -104,7 +104,7 @@
     "power": 265,
     "engine": "3.8 L XK 6 cilindros",
     "history": "Presentado en Ginebra con una línea que Enzo Ferrari calificó como la más bella jamás dibujada. Heredero directo del D-Type de Le Mans.",
-    "image": "/images/vehicles/jaguar-e-type.jpg",
+    "image": "images/vehicles/jaguar-e-type.jpg",
     "featured": true
   },
   {
@@ -116,7 +116,7 @@
     "power": 215,
     "engine": "3.0 L M198 6 cilindros",
     "history": "Derivado del W194 de Le Mans, sus puertas de alas de gaviota y su chasis tubular lo convirtieron en el gran turismo de referencia de los cincuenta.",
-    "image": "/images/vehicles/mercedes-300sl.jpg",
+    "image": "images/vehicles/mercedes-300sl.jpg",
     "featured": true
   },
   {
@@ -128,7 +128,8 @@
     "power": 118,
     "engine": "1.8 L doble árbol",
     "history": "El deportivo español de referencia en los setenta: coupé de dos puertas con motor de doble árbol. Presencia habitual en rallyes y subidas de montaña.",
-    "image": "/images/vehicles/seat-124-sport.jpg",
+    "image": "images/vehicles/seat-124-sport.jpg",
     "featured": false
   }
 ]
+
