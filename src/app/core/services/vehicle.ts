@@ -1,6 +1,6 @@
 import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of, shareReplay, tap } from 'rxjs';
+import { Observable, shareReplay, tap } from 'rxjs';
 import { Vehicle } from '../models/vehicle';
 
 @Service()
@@ -11,36 +11,27 @@ export class VehicleService {
   // Signal privada y modificable: solo este servicio la podrá cambiar (patrón visto en clase)
   private readonly _vehicles = signal<Vehicle[]>([]);
 
-  // Versión de solo lectura de esta variable para el resto de la aplicación
+  // Versión de solo lectura para el resto de la aplicación
   readonly vehicles = this._vehicles.asReadonly();
 
-  // Flujo compartido para consumo de datos desde el archivo mock JSON local
+  // Observable compartido: shareReplay(1) garantiza que solo se hace UNA petición HTTP
+  // y todos los suscriptores (resolver, home, catalog) reciben el mismo resultado
   private readonly vehicles$ = this.http.get<Vehicle[]>(this.url).pipe(
     tap((data) => this._vehicles.set(data)),
     shareReplay(1),
   );
 
-  constructor() {
-    // Carga inicial reactiva del archivo JSON local (mock JSON)
-    this.cargarVehiculos().subscribe({
-      error: (err) => console.error('Error al cargar datos del mock JSON:', err),
-    });
-  }
-
-  // Carga reactiva de los vehículos desde el mock JSON
-  cargarVehiculos(): Observable<Vehicle[]> {
-    if (this._vehicles().length > 0) {
-      return of(this._vehicles());
-    }
+  // Método principal: siempre devuelve el observable (shareReplay evita la doble petición)
+  getVehicles(): Observable<Vehicle[]> {
     return this.vehicles$;
   }
 
-  // Método de compatibilidad para flujos reactivos
-  getVehicles(): Observable<Vehicle[]> {
-    return this.cargarVehiculos();
+  // Alias para mantener compatibilidad con los componentes que lo usan
+  cargarVehiculos(): Observable<Vehicle[]> {
+    return this.vehicles$;
   }
 
-  // Devuelve todos los vehículos, opcionalmente filtrados por categoría (como en la pizzería de clase)
+  // Devuelve todos los vehículos, opcionalmente filtrados por categoría
   obtenerTodos(categoria?: string): Vehicle[] {
     const lista = this._vehicles();
     return categoria && categoria !== 'Todas'
@@ -53,7 +44,7 @@ export class VehicleService {
     return this._vehicles().find((v) => v.id === id);
   }
 
-  // Recibo el id y devuelvo el id del vehículo siguiente (navegación cíclica en detalle, como en clase)
+  // Recibo el id y devuelvo el id del vehículo siguiente (navegación cíclica, igual que en clase)
   idSiguiente(idActual: number): number {
     const lista = this._vehicles();
     if (lista.length === 0) return idActual;

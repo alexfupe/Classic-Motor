@@ -1,24 +1,19 @@
 import { inject } from '@angular/core';
 import { RedirectCommand, ResolveFn, Router } from '@angular/router';
-import { map, of } from 'rxjs';
+import { map } from 'rxjs';
 import { Vehicle } from '../models/vehicle';
 import { VehicleService } from '../services/vehicle';
 
 /**
- * Carga el vehículo de /catalogo/:id antes de activar la vista.
- * Si el id no existe, redirige al catálogo (RedirectCommand), igual que en el proyecto de clase.
+ * Siempre carga desde el observable (con shareReplay ya no hace otra petición HTTP).
+ * Si el id no existe, redirige al catálogo igual que en el proyecto de clase.
  */
 export const vehicleResolver: ResolveFn<Vehicle | RedirectCommand> = (route) => {
   const vehicleService = inject(VehicleService);
   const router = inject(Router);
   const id = Number(route.paramMap.get('id'));
 
-  const cached = vehicleService.obtenerPorId(id);
-  if (cached) {
-    return of(cached);
-  }
-
-  return vehicleService.cargarVehiculos().pipe(
+  return vehicleService.getVehicles().pipe(
     map((vehicles) => {
       const vehicle = vehicles.find((v) => v.id === id);
       return vehicle ?? new RedirectCommand(router.parseUrl('/catalogo'));
@@ -31,12 +26,7 @@ export const vehicleTitle: ResolveFn<string> = (route) => {
   const vehicleService = inject(VehicleService);
   const id = Number(route.paramMap.get('id'));
 
-  const cached = vehicleService.obtenerPorId(id);
-  if (cached) {
-    return `${cached.brand} ${cached.name} · Classic Motor`;
-  }
-
-  return vehicleService.cargarVehiculos().pipe(
+  return vehicleService.getVehicles().pipe(
     map((vehicles) => {
       const vehicle = vehicles.find((item) => item.id === id);
       return vehicle
