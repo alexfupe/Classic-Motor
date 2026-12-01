@@ -1,29 +1,13 @@
 @use '../../../styles/variables' as *;
 
+.page-intro {
+  background: linear-gradient(135deg, rgba(16, 42, 31, 0.55) 0%, $color-bg 75%);
+}
+
 .catalog {
   max-width: 1200px;
   margin: 0 auto;
   padding: $space-4 $space-3;
-
-  &__header {
-    margin-bottom: $space-4;
-    padding: $space-5 $space-4;
-    border: 1px solid $color-border;
-    border-radius: $radius-md;
-    background: linear-gradient(135deg, rgba(16, 42, 31, 0.55) 0%, $color-bg 75%);
-    text-align: center;
-  }
-
-  &__title {
-    font-size: $font-size-h1;
-    color: $color-accent;
-    letter-spacing: 0.04em;
-  }
-
-  &__subtitle {
-    color: $color-text-muted;
-    font-size: 0.95rem;
-  }
 
   &__quick-filters {
     display: flex;
