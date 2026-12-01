@@ -2,11 +2,7 @@
 
 .hero {
   border-bottom: 1px solid $color-border;
-  background-image:
-    linear-gradient(rgba(20, 22, 20, 0.86), rgba(20, 22, 20, 0.94)),
-    url('images/vehicles/lancia-stratos.jpg');
-  background-position: center;
-  background-size: cover;
+  background: linear-gradient(135deg, rgba(16, 42, 31, 0.55) 0%, $color-bg 75%);
 
   &__inner {
     max-width: 1200px;

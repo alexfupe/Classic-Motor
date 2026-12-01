@@ -1,11 +1,7 @@
 @use '../../../styles/variables' as *;
 
 .page-intro {
-  background-image:
-    linear-gradient(rgba(20, 22, 20, 0.88), rgba(20, 22, 20, 0.96)),
-    url('images/vehicles/jaguar-e-type.jpg');
-  background-position: center;
-  background-size: cover;
+  background: linear-gradient(135deg, rgba(16, 42, 31, 0.55) 0%, $color-bg 75%);
 }
 
 .page-intro__summary {
