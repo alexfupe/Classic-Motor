@@ -32,7 +32,8 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": ["src/styles.scss"],
+            "externalDependencies": ["images/*"]
           },
           "configurations": {
             "production": {
