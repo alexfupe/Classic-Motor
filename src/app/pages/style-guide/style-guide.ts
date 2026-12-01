@@ -66,7 +66,7 @@ export class StyleGuide {
       name: 'Display',
       font: 'Marcellus',
       meta: '3.4rem · portada',
-      text: 'I Rally & Concentración Histórica',
+      text: 'Concentración Histórica Classic Motor',
     },
     {
       key: 'h1',

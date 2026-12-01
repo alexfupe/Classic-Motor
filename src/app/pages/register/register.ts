@@ -39,7 +39,7 @@ export class Register {
   }
 
   readonly maxYear = new Date().getFullYear() - 25;
-  readonly categories = ['Rally de regularidad', 'Concentración', 'Exhibición estática'];
+  readonly categories = ['Rally', 'Clásico popular', 'Deportivo', 'GT', 'Turismo'];
 
   readonly submitted = signal(false);
   readonly registration = signal<RegistrationRequest | null>(null);

@@ -21,9 +21,4 @@ export class VehicleDetail {
     const nextId = this.vehicleService.idSiguiente(this.vehicle().id);
     this.router.navigate(['/catalogo', nextId]);
   }
-
-  // Redirección directa al formulario de inscripción (igual que reservar() en la pizzería)
-  inscribir(): void {
-    this.router.navigateByUrl('/registro');
-  }
 }

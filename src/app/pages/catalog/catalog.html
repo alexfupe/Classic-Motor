@@ -2,52 +2,9 @@
   <header class="catalog__header">
     <h1 class="catalog__title">Catálogo de vehículos</h1>
     <p class="catalog__subtitle">
-      Los clásicos inscritos en el I Rally &amp; Concentración Histórica
+      Los clásicos inscritos en la Concentración Histórica Classic Motor
     </p>
   </header>
-
-  <!-- Filtros rápidos por categoría con routerLink y queryParams (patrón visto en clase en la pizzería) -->
-  <nav class="catalog__quick-filters" aria-label="Filtro rápido por categoría">
-    <a
-      class="catalog__quick-link"
-      [class.catalog__quick-link--active]="selectedCategory() === 'Todas'"
-      routerLink="/catalogo"
-      (click)="seleccionarCategoria('Todas')"
-      >Todas</a
-    >
-    <a
-      class="catalog__quick-link"
-      [class.catalog__quick-link--active]="selectedCategory() === 'Rally'"
-      routerLink="/catalogo"
-      [queryParams]="{ categoria: 'Rally' }"
-      (click)="seleccionarCategoria('Rally')"
-      >Rally</a
-    >
-    <a
-      class="catalog__quick-link"
-      [class.catalog__quick-link--active]="selectedCategory() === 'GT'"
-      routerLink="/catalogo"
-      [queryParams]="{ categoria: 'GT' }"
-      (click)="seleccionarCategoria('GT')"
-      >GT</a
-    >
-    <a
-      class="catalog__quick-link"
-      [class.catalog__quick-link--active]="selectedCategory() === 'Deportivo'"
-      routerLink="/catalogo"
-      [queryParams]="{ categoria: 'Deportivo' }"
-      (click)="seleccionarCategoria('Deportivo')"
-      >Deportivo</a
-    >
-    <a
-      class="catalog__quick-link"
-      [class.catalog__quick-link--active]="selectedCategory() === 'Turismo'"
-      routerLink="/catalogo"
-      [queryParams]="{ categoria: 'Turismo' }"
-      (click)="seleccionarCategoria('Turismo')"
-      >Turismo</a
-    >
-  </nav>
 
   <form class="catalog__filters" (submit)="$event.preventDefault()">
     <div class="catalog__field">
