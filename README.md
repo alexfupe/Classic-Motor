@@ -60,6 +60,4 @@ Para activarlo por primera vez:
 
 ---
 
-> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
-
 **Autor:** Alejandro · DAW 2026/2027 · Entrega: `DIW-T1-NN.zip` (con `.git`, sin `node_modules`)
