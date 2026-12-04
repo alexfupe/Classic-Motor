@@ -1,4 +1,4 @@
-# Classic Motor — I Rally & Concentración Histórica
+# Classic Motor — Concentración Histórica
 
 Proyecto académico de **Desarrollo de Interfaces Web** (DAW) · Curso 2026/2027.
 
