@@ -4,8 +4,8 @@ Proyecto académico de **Desarrollo de Interfaces Web** (DAW) · Curso 2026/2027
 
 | | |
 | --- | --- |
-| **Repositorio** | https://github.com/TU-USUARIO/Classic-Motor *(actualizar)* |
-| **Demo** | https://TU-USUARIO.github.io/Classic-Motor/ *(actualizar)* |
+| **Repositorio** | https://github.com/alexfupe/Classic-Motor |
+| **Demo** | https://alexfupe.github.io/Classic-Motor/ |
 
 ---
 
@@ -41,7 +41,7 @@ npm test          # Ejecutar pruebas unitarias
 
 El proyecto se despliega automáticamente en **GitHub Pages** mediante el workflow `.github/workflows/deploy.yml`.
 
-Cada `push` a `master` lanza la compilación, ajusta el `base-href` al nombre del repositorio y publica el contenido de `dist/Classic-Motor/browser`.
+Cada `push` a `main` lanza la compilación, ajusta el `base-href` al nombre del repositorio y publica el contenido de `dist/Classic-Motor/browser`.
 
 Para activarlo por primera vez:
 
